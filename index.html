@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Stress Care – Students Platform</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+<!-- ===== SCREEN 1: WELCOME ===== -->
+<div class="screen active" id="screen-welcome">
+  <div class="welcome-wrap">
+    <div class="welcome-top">
+      <div class="lang-switcher">
+        <button class="lang-btn active" onclick="setLang('en')">EN</button>
+        <button class="lang-btn" onclick="setLang('hi')">HI</button>
+        <button class="lang-btn" onclick="setLang('gu')">GU</button>
+      </div>
+      <div class="brand-row">
+        <div class="brand-icon"><i class="fas fa-brain"></i></div>
+        <span class="brand-name">STRESS CARE</span>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-ring r1"></div>
+        <div class="hero-ring r2"></div>
+        <div class="hero-ring r3"></div>
+        <div class="hero-emoji">🧘</div>
+        <div class="chip c1">😊 Feeling Better</div>
+        <div class="chip c2">💪 Stay Strong</div>
+        <div class="chip c3">🌱 Grow Daily</div>
+      </div>
+      <h1 class="hero-title" data-key="welcome_title">Students Stress<br/><span class="grad">Assessment Platform</span></h1>
+      <p class="hero-sub" data-key="welcome_sub">Understand · Manage · Heal Your Mind</p>
+    </div>
+    <div class="welcome-card">
+      <button class="btn-google" onclick="googleLogin()">
+        <svg width="20" height="20" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.35-8.16 2.35-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+        <span data-key="google_login">Continue with Google</span>
+      </button>
+      <div class="divider"><span data-key="or">or</span></div>
+      <button class="btn-primary" onclick="goTo('screen-register')" data-key="start_btn">Start Assessment</button>
+      <p class="login-link"><span data-key="have_account">Already have an account?</span> <a href="#" onclick="goTo('screen-register')" data-key="login_link">Login / Sign Up</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SCREEN 2: REGISTER ===== -->
+<div class="screen" id="screen-register">
+  <div class="top-bar">
+    <button class="back-btn" onclick="goTo('screen-welcome')"><i class="fas fa-arrow-left"></i></button>
+    <span data-key="create_account">Create Account</span>
+    <div class="lang-mini">
+      <button onclick="setLang('en')">EN</button>
+      <button onclick="setLang('hi')">HI</button>
+      <button onclick="setLang('gu')">GU</button>
+    </div>
+  </div>
+  <div class="screen-content">
+    <div class="reg-hero">
+      <div class="reg-avatar"><i class="fas fa-user-graduate"></i></div>
+      <h2 data-key="join_us">Join Stress Care</h2>
+      <p data-key="reg_sub">Your mental wellness journey starts here</p>
+    </div>
+    <div class="form-group">
+      <label><i class="fas fa-user"></i> <span data-key="full_name">Full Name</span></label>
+      <input type="text" id="reg-name" placeholder="Aisha Khan"/>
+    </div>
+    <div class="form-group">
+      <label><i class="fas fa-envelope"></i> <span data-key="email">Email Address</span></label>
+      <input type="email" id="reg-email" placeholder="aisha@email.com"/>
+    </div>
+    <div class="form-group">
+      <label><i class="fas fa-university"></i> <span data-key="college">College / University</span></label>
+      <input type="text" id="reg-college" placeholder="MNC University"/>
+    </div>
+    <div class="form-group">
+      <label><i class="fas fa-building"></i> <span data-key="dept">Department</span></label>
+      <input type="text" id="reg-dept" placeholder="Computer Science"/>
+    </div>
+    <div class="form-group">
+      <label><i class="fas fa-lock"></i> <span data-key="password">Password</span></label>
+      <input type="password" id="reg-pass" placeholder="••••••••"/>
+    </div>
+    <button class="btn-primary" onclick="registerUser()" data-key="register_btn">Create Account</button>
+    <button class="btn-google mt12" onclick="googleLogin()">
+      <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.35-8.16 2.35-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+      <span data-key="google_login">Continue with Google</span>
+    </button>
+    <p class="login-link mt12"><span data-key="have_account">Already have an account?</span> <a href="#" onclick="goTo('screen-dashboard')" data-key="login_link">Login</a></p>
+  </div>
+</div>
+
+<!-- ===== SCREEN 3: DASHBOARD ===== -->
+<div class="screen" id="screen-dashboard">
+  <div class="dash-header">
+    <div>
+      <p class="greeting">👋 <span data-key="hello">Hello</span>, <span id="dash-name">Aisha</span></p>
+      <p class="sub-greeting" data-key="how_feeling">How are you feeling today?</p>
+    </div>
+    <div class="dash-right">
+      <button class="icon-btn notif-btn" onclick="goTo('screen-notifications')"><i class="fas fa-bell"></i><span class="dot"></span></button>
+      <div class="avatar-sm" onclick="goTo('screen-profile')">A</div>
+    </div>
+  </div>
+  <div class="score-card">
+    <div class="score-left">
+      <p class="score-label" data-key="your_stress">Your Stress Score</p>
+      <div class="score-big">62<span>%</span></div>
+      <span class="badge-mod" data-key="moderate">Moderate</span>
+      <p class="score-tip" data-key="score_tip">Take small steps every day 💚</p>
+    </div>
+    <div class="score-donut">
+      <svg viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="10"/>
+        <circle cx="50" cy="50" r="40" fill="none" stroke="white" stroke-width="10"
+          stroke-dasharray="251" stroke-dashoffset="96" stroke-linecap="round" transform="rotate(-90 50 50)"/>
+        <text x="50" y="56" text-anchor="middle" fill="white" font-size="18" font-weight="700" font-family="Plus Jakarta Sans">62%</text>
+      </svg>
+    </div>
+  </div>
+  <div class="quick-grid">
+    <div class="qcard purple" onclick="goTo('screen-assessment')"><i class="fas fa-clipboard-list"></i><span data-key="assess_now">Assess Now</span></div>
+    <div class="qcard amber" onclick="goTo('screen-progress')"><i class="fas fa-chart-line"></i><span data-key="my_progress">My Progress</span></div>
+    <div class="qcard green" onclick="goTo('screen-counseling')"><i class="fas fa-user-md"></i><span data-key="counseling">Counseling</span></div>
+    <div class="qcard rose" onclick="goTo('screen-solutions')"><i class="fas fa-lightbulb"></i><span data-key="solutions">Solutions</span></div>
+  </div>
+  <div class="section-row"><span class="section-title" data-key="weekly">Weekly Trend</span></div>
+  <div class="bar-chart">
+    <div class="bar-col"><div class="bar-fill" style="height:45%"></div><span>Mon</span></div>
+    <div class="bar-col"><div class="bar-fill high" style="height:72%"></div><span>Tue</span></div>
+    <div class="bar-col"><div class="bar-fill" style="height:55%"></div><span>Wed</span></div>
+    <div class="bar-col"><div class="bar-fill high" style="height:80%"></div><span>Thu</span></div>
+    <div class="bar-col"><div class="bar-fill" style="height:48%"></div><span>Fri</span></div>
+    <div class="bar-col"><div class="bar-fill low" style="height:35%"></div><span>Sat</span></div>
+    <div class="bar-col"><div class="bar-fill low" style="height:28%"></div><span>Sun</span></div>
+  </div>
+  <div class="bottom-nav">
+    <button class="nav-active" onclick="goTo('screen-dashboard')"><i class="fas fa-home"></i><span data-key="nav_home">Home</span></button>
+    <button onclick="goTo('screen-assessment')"><i class="fas fa-clipboard-check"></i><span data-key="nav_assess">Assess</span></button>
+    <button onclick="goTo('screen-analysis')"><i class="fas fa-brain"></i><span data-key="nav_analysis">Analysis</span></button>
+    <button onclick="goTo('screen-progress')"><i class="fas fa-chart-bar"></i><span data-key="nav_progress">Progress</span></button>
+    <button onclick="goTo('screen-profile')"><i class="fas fa-user"></i><span data-key="nav_profile">Profile</span></button>
+  </div>
+</div>
+
+<!-- ===== SCREEN 4: ASSESSMENT ===== -->
+<div class="screen" id="screen-assessment">
+  <div class="top-bar">
+    <button class="back-btn" onclick="goTo('screen-dashboard')"><i class="fas fa-arrow-left"></i></button>
+    <span data-key="assessment">Stress Assessment</span>
+    <div class="lang-mini">
+      <button onclick="setLang('en')">EN</button>
+      <button onclick="setLang('hi')">HI</button>
+      <button onclick="setLang('gu')">GU</button>
+    </div>
+  </div>
+  <div class="screen-content pb90">
+    <div class="assess-intro">
+      <div class="assess-icon">📋</div>
+      <p data-key="assess_intro">Answer honestly to get accurate results</p>
+      <div class="progress-steps"><div class="step done"></div><div class="step done"></div><div class="step active"></div><div class="step"></div><div class="step"></div></div>
+    </div>
+    <div id="questions-container"></div>
+    <button class="btn-primary" onclick="submitAssessment()" data-key="submit_assess">Submit & Analyse</button>
+  </div>
+</div>
+
+<!-- ===== SCREEN 5: RESULT ===== -->
+<div class="screen" id="screen-result">
+  <div class="top-bar">
+    <button class="back-btn" onclick="goTo('screen-dashboard')"><i class="fas fa-arrow-left"></i></button>
+    <span data-key="your_result">Your Result</span>
+  </div>
+  <div class="screen-content center-col pb90">
+    <div class="result-top">
+      <p class="result-label" data-key="stress_level">Stress Level</p>
+      <div class="result-donut">
+        <svg viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="50" fill="none" stroke="#f0f0f8" stroke-width="12"/>
+          <circle id="result-arc" cx="60" cy="60" r="50" fill="none" stroke="#f59e0b" stroke-width="12"
+            stroke-dasharray="314" stroke-dashoffset="114" stroke-linecap="round" transform="rotate(-90 60 60)"/>
+        </svg>
+        <div class="donut-center"><span id="result-pct">62%</span><small id="result-emoji">😐</small></div>
+      </div>
+      <div id="result-badge" class="res-badge mod" data-key="moderate">Moderate Stress</div>
+      <p id="result-msg" class="res-msg" data-key="res_msg_mod">You're managing, but let's work on a few areas together!</p>
+    </div>
+    <div class="analysis-card">
+      <div class="section-title" data-key="stress_analysis">Stress Analysis</div>
+      <div class="ab-row"><span data-key="assignment">Assignment</span><div class="ab-track"><div class="ab-fill" style="width:65%;background:#6c63ff"></div></div><span>65%</span></div>
+      <div class="ab-row"><span data-key="sleep">Sleep</span><div class="ab-track"><div class="ab-fill" style="width:50%;background:#f59e0b"></div></div><span>50%</span></div>
+      <div class="ab-row"><span data-key="social">Social</span><div class="ab-track"><div class="ab-fill" style="width:80%;background:#ef4444"></div></div><span>80%</span></div>
+      <div class="ab-row"><span data-key="anxiety">Anxiety</span><div class="ab-track"><div class="ab-fill" style="width:45%;background:#10b981"></div></div><span>45%</span></div>
+      <div class="ab-row"><span data-key="time_mgmt">Time Mgmt</span><div class="ab-track"><div class="ab-fill" style="width:70%;background:#a78bfa"></div></div><span>70%</span></div>
+    </div>
+    <button class="btn-primary" onclick="goTo('screen-analysis')" data-key="deep_analysis">Deep Analysis →</button>
+    <button class="btn-outline mt12" onclick="goTo('screen-solutions')" data-key="view_solutions">View Solutions</button>
+  </div>
+</div>
+
+<!-- ===== SCREEN NEW: DEEP ANALYSIS ===== -->
+<div class="screen" id="screen-analysis">
+  <div class="top-bar">
+    <button class="back-btn" onclick="goTo('screen-result')"><i class="fas fa-arrow-left"></i></button>
+    <span data-key="deep_analysis_title">Deep Stress Analysis</span>
+  </div>
+  <div class="screen-content pb90">
+    <!-- Q&A Section -->
+    <div class="qa-intro">
+      <div class="qa-icon">🧠</div>
+      <h3 data-key="qa_title">Tell us more about yourself</h3>
+      <p data-key="qa_sub">Answer these questions for a detailed stress profile</p>
+    </div>
+
+    <div class="qa-card">
+      <div class="qa-num">01</div>
+      <p class="qa-question" data-key="qa1">How many hours do you sleep on average?</p>
+      <div class="qa-options">
+        <button class="qa-opt" onclick="selectQA(this,'sleep','Less than 5 hrs',3)" data-key="qa1_a">Less than 5 hrs 😴</button>
+        <button class="qa-opt" onclick="selectQA(this,'sleep','5–6 hrs',2)" data-key="qa1_b">5–6 hrs 😪</button>
+        <button class="qa-opt" onclick="selectQA(this,'sleep','7–8 hrs',1)" data-key="qa1_c">7–8 hrs 😊</button>
+        <button class="qa-opt" onclick="selectQA(this,'sleep','More than 8 hrs',0)" data-key="qa1_d">More than 8 hrs 🌙</button>
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="qa-num">02</div>
+      <p class="qa-question" data-key="qa2">How often do you feel overwhelmed by studies?</p>
+      <div class="qa-options">
+        <button class="qa-opt" onclick="selectQA(this,'overwhelm','Daily',3)" data-key="qa2_a">Daily 😰</button>
+        <button class="qa-opt" onclick="selectQA(this,'overwhelm','3–4 times/week',2)" data-key="qa2_b">3–4 times/week 😟</button>
+        <button class="qa-opt" onclick="selectQA(this,'overwhelm','Once/week',1)" data-key="qa2_c">Once a week 🙂</button>
+        <button class="qa-opt" onclick="selectQA(this,'overwhelm','Rarely',0)" data-key="qa2_d">Rarely 😄</button>
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="qa-num">03</div>
+      <p class="qa-question" data-key="qa3">Do you have time for hobbies or relaxation?</p>
+      <div class="qa-options">
+        <button class="qa-opt" onclick="selectQA(this,'hobby','Never',3)" data-key="qa3_a">Never 😔</button>
+        <button class="qa-opt" onclick="selectQA(this,'hobby','Rarely',2)" data-key="qa3_b">Rarely 😕</button>
+        <button class="qa-opt" onclick="selectQA(this,'hobby','Sometimes',1)" data-key="qa3_c">Sometimes 😌</button>
+        <button class="qa-opt" onclick="selectQA(this,'hobby','Daily',0)" data-key="qa3_d">Daily 😁</button>
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="qa-num">04</div>
+      <p class="qa-question" data-key="qa4">How do you feel about your academic performance?</p>
+      <div class="qa-options">
+        <button class="qa-opt" onclick="selectQA(this,'academic','Very Stressed',3)" data-key="qa4_a">Very Stressed 😫</button>
+        <button class="qa-opt" onclick="selectQA(this,'academic','Somewhat Stressed',2)" data-key="qa4_b">Somewhat Stressed 😓</button>
+        <button class="qa-opt" onclick="selectQA(this,'academic','Neutral',1)" data-key="qa4_c">Neutral 😐</button>
+        <button class="qa-opt" onclick="selectQA(this,'academic','Confident',0)" data-key="qa4_d">Confident 💪</button>
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="qa-num">05</div>
+      <p class="qa-question" data-key="qa5">How is your relationship with family & friends?</p>
+      <div class="qa-options">
+        <button class="qa-opt" onclick="selectQA(this,'social','Very Isolated',3)" data-key="qa5_a">Very Isolated 😞</button>
+        <button class="qa-opt" onclick="selectQA(this,'social','Sometimes Lonely',2)" data-key="qa5_b">Sometimes Lonely 😢</button>
+        <button class="qa-opt" onclick="selectQA(this,'social','Okay',1)" data-key="qa5_c">Okay 🙂</button>
+        <button class="qa-opt" onclick="selectQA(this,'social','Very Supported',0)" data-key="qa5_d">Very Supported 💛</button>
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="qa-num">06</div>
+      <p class="qa-question" data-key="qa6">Do you experience physical symptoms of stress?</p>
+      <div class="qa-options">
+        <button class="qa-opt" onclick="selectQA(this,'physical','Always (headache/fatigue)',3)" data-key="qa6_a">Always 🤕</button>
+        <button class="qa-opt" onclick="selectQA(this,'physical','Often',2)" data-key="qa6_b">Often 😤</button>
+        <button class="qa-opt" onclick="selectQA(this,'physical','Sometimes',1)" data-key="qa6_c">Sometimes 😣</button>
+        <button class="qa-opt" onclick="selectQA(this,'physical','Rarely',0)" data-key="qa6_d">Rarely 😎</button>
+      </div>
+    </div>
+
+    <button class="btn-primary" onclick="runDeepAnalysis()" data-key="analyse_btn">Analyse My Stress Profile</button>
+
+    <!-- RESULT SECTION (hidden until answered) -->
+    <div id="deep-result" class="deep-result hidden">
+      <div class="dr-header">
+        <div class="dr-score-wrap">
+          <svg viewBox="0 0 100 100" class="dr-svg">
+            <circle cx="50" cy="50" r="40" fill="none" stroke="#f0f0f8" stroke-width="10"/>
+            <circle id="dr-arc" cx="50" cy="50" r="40" fill="none" stroke="#6c63ff" stroke-width="10"
+              stroke-dasharray="251" stroke-dashoffset="150" stroke-linecap="round" transform="rotate(-90 50 50)"/>
+            <text x="50" y="55" text-anchor="middle" fill="#1e1b4b" font-size="16" font-weight="800" font-family="Plus Jakarta Sans" id="dr-pct-text">--</text>
+          </svg>
+        </div>
+        <div class="dr-info">
+          <p class="dr-level-label" data-key="stress_level">Stress Level</p>
+          <div id="dr-level" class="dr-level-badge">--</div>
+          <p id="dr-advice" class="dr-advice"></p>
+        </div>
+      </div>
+      <div class="dr-factors">
+        <div class="section-title" data-key="key_factors">Key Stress Factors</div>
+        <div id="dr-factors-list"></div>
+      </div>
+      <div class="dr-tips">
+        <div class="section-title" data-key="personalized_tips">Personalized Tips</div>
+        <div id="dr-tips-list"></div>
+      </div>
+      <button class="btn-primary" onclick="goTo('screen-solutions')" data-key="get_solutions">Get My Solutions Plan</button>
+    </div>
+  </div>
+  <div class="bottom-nav">
+    <button onclick="goTo('screen-dashboard')"><i class="fas fa-home"></i><span data-key="nav_home">Home</span></button>
+    <button onclick="goTo('screen-assessment')"><i class="fas fa-clipboard-check"></i><span data-key="nav_assess">Assess</span></button>
+    <button class="nav-active"><i class="fas fa-brain"></i><span data-key="nav_analysis">Analysis</span></button>
+    <button onclick="goTo('screen-progress')"><i class="fas fa-chart-bar"></i><span data-key="nav_progress">Progress</span></button>
+    <button onclick="goTo('screen-profile')"><i class="fas fa-user"></i><span data-key="nav_profile">Profile</span></button>
+  </div>
+</div>
+
+<!-- ===== SCREEN 6: SOLUTIONS ===== -->
+<div class="screen" id="screen-solutions">
+  <div class="top-bar">
+    <button class="back-btn" onclick="goTo('screen-dashboard')"><i class="fas fa-arrow-left"></i></button>
+    <span data-key="solutions_for_you">Solutions For You</span>
+  </div>
+  <div class="screen-content pb90">
+    <p class="sol-sub" data-key="sol_sub">Personalized strategies based on your assessment</p>
+    <div class="sol-card"><div class="sol-icon" style="background:#ede9fe"><i class="fas fa-spa" style="color:#6c63ff"></i></div><div><h4 data-key="meditation">Meditation</h4><p data-key="meditation_sub">10 min daily mindfulness reduces anxiety by 40%</p></div></div>
+    <div class="sol-card"><div class="sol-icon" style="background:#fef3c7"><i class="fas fa-running" style="color:#f59e0b"></i></div><div><h4 data-key="exercise">Exercise</h4><p data-key="exercise_sub">Light jogging or yoga for stress relief</p></div></div>
+    <div class="sol-card"><div class="sol-icon" style="background:#d1fae5"><i class="fas fa-clock" style="color:#10b981"></i></div><div><h4 data-key="time_mgmt_sol">Time Management</h4><p data-key="time_mgmt_sub">Use Pomodoro technique for study sessions</p></div></div>
+    <div class="sol-card"><div class="sol-icon" style="background:#fee2e2"><i class="fas fa-moon" style="color:#ef4444"></i></div><div><h4 data-key="better_sleep">Better Sleep</h4><p data-key="sleep_sub">Set a consistent 7–8 hours sleep schedule</p></div></div>
+    <div class="sol-card"><div class="sol-icon" style="background:#e0e7ff"><i class="fas fa-users" style="color:#6366f1"></i></div><div><h4 data-key="social_support">Social Support</h4><p data-key="social_sub">Talk to friends, family or a counselor</p></div></div>
+    <div class="sol-card"><div class="sol-icon" style="background:#fce7f3"><i class="fas fa-music" style="color:#ec4899"></i></div><div><h4 data-key="hobbies">Hobbies & Relaxation</h4><p data-key="hobbies_sub">Music, painting or creative activities</p></div></div>
+    <button class="btn-primary" onclick="goTo('screen-counseling')" data-key="book_counseling">Book Counseling Session</button>
+  </div>
+</div>
+
+<!-- ===== SCREEN 7: PROGRESS ===== -->
+<div class="screen" id="screen-progress">
+  <div class="top-bar">
+    <button class="back-btn" onclick="goTo('screen-dashboard')"><i class="fas fa-arrow-left"></i></button>
+    <span data-key="progress_tracking">Progress Tracking</span>
+  </div>
+  <div class="screen-content pb90">
+    <div class="prog-stats">
+      <div class="pstat"><span class="pstat-num green">↓30%</span><span data-key="stress_reduced">Stress Reduced</span></div>
+      <div class="pstat"><span class="pstat-num purple">4/5</span><span data-key="goals_met">Goals Met</span></div>
+      <div class="pstat"><span class="pstat-num amber">Wk 3</span><span data-key="best_week">Best Week</span></div>
+    </div>
+    <div class="section-title" data-key="stress_trend">Stress Trend</div>
+    <div class="trend-wrap">
+      <svg viewBox="0 0 300 100" xmlns="http://www.w3.org/2000/svg" style="width:100%;overflow:visible">
+        <defs><linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6c63ff" stop-opacity="0.3"/><stop offset="100%" stop-color="#6c63ff" stop-opacity="0"/></linearGradient></defs>
+        <polygon points="0,80 50,65 100,72 150,50 200,35 250,22 300,15 300,100 0,100" fill="url(#tg)"/>
+        <polyline points="0,80 50,65 100,72 150,50 200,35 250,22 300,15" fill="none" stroke="#6c63ff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="300" cy="15" r="5" fill="#10b981"/>
+        <circle cx="0" cy="80" r="4" fill="#6c63ff"/>
+      </svg>
+      <div class="trend-labels"><span>Wk1</span><span>Wk2</span><span>Wk3</span><span>Wk4</span></div>
+    </div>
+    <div class="section-title" data-key="habit_tracker">Habit Tracker</div>
+    <div class="habit-row"><div class="habit-icon green"><i class="fas fa-leaf"></i></div><div class="habit-info"><span data-key="meditation">Meditation</span><div class="hbar"><div style="width:80%;background:#10b981"></div></div></div><span class="habit-pct">80%</span></div>
+    <div class="habit-row"><div class="habit-icon purple"><i class="fas fa-running"></i></div><div class="habit-info"><span data-key="exercise">Exercise</span><div class="hbar"><div style="width:60%;background:#6c63ff"></div></div></div><span class="habit-pct">60%</span></div>
+    <div class="habit-row"><div class="habit-icon amber"><i class="fas fa-moon"></i></div><div class="habit-info"><span data-key="sleep">Sleep</span><div class="hbar"><div style="width:70%;background:#f59e0b"></div></div></div><span class="habit-pct">70%</span></div>
+  </div>
+  <div class="bottom-nav">
+    <button onclick="goTo('screen-dashboard')"><i class="fas fa-home"></i><span data-key="nav_home">Home</span></button>
+    <button onclick="goTo('screen-assessment')"><i class="fas fa-clipboard-check"></i><span data-key="nav_assess">Assess</span></button>
+    <button onclick="goTo('screen-analysis')"><i class="fas fa-brain"></i><span data-key="nav_analysis">Analysis</span></button>
+    <button class="nav-active"><i class="fas fa-chart-bar"></i><span data-key="nav_progress">Progress</span></button>
+    <button onclick="goTo('screen-profile')"><i class="fas fa-user"></i><span data-key="nav_profile">Profile</span></button>
+  </div>
+</div>
+
+<!-- ===== SCREEN 8: COUNSELING ===== -->
+<div class="screen" id="screen-counseling">
+  <div class="top-bar">
+    <button class="back-btn" onclick="goTo('screen-dashboard')"><i class="fas fa-arrow-left"></i></button>
+    <span data-key="counselor_support">Counselor Support</span>
+  </div>
+  <div class="screen-content pb90">
+    <div class="counselor-card">
+      <div class="c-avatar"><i class="fas fa-user-md"></i></div>
+      <div class="c-info">
+        <h3>Dr. Priya Sharma</h3>
+        <p data-key="certified">Certified Mental Health Counselor</p>
+        <div class="stars">⭐⭐⭐⭐⭐ <b>4.9</b></div>
+      </div>
+    </div>
+    <div class="counsel-grid">
+      <div class="ccard" onclick="showModal('✅ Appointment booked for Monday 10:00 AM!')"><div class="cc-icon purple"><i class="fas fa-calendar-alt"></i></div><h4 data-key="book_appt">Book Appointment</h4><p data-key="book_sub">Schedule at your convenience</p></div>
+      <div class="ccard" onclick="showModal('💬 Opening chat with counselor...')"><div class="cc-icon green"><i class="fas fa-comments"></i></div><h4 data-key="chat">Chat</h4><p data-key="chat_sub">Instant text support</p></div>
+      <div class="ccard" onclick="showModal('📹 Starting video consultation...')"><div class="cc-icon amber"><i class="fas fa-video"></i></div><h4 data-key="video">Video Call</h4><p data-key="video_sub">Face-to-face online session</p></div>
+      <div class="ccard emergency" onclick="showModal('🆘 Emergency Helpline: iCall 9152987821\nVandrevala Foundation: 1860-2662-345')"><div class="cc-icon red"><i class="fas fa-phone-alt"></i></div><h4 data-key="emergency">Emergency</h4><p data-key="emergency_sub">24/7 crisis helpline</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SCREEN 9: NOTIFICATIONS ===== -->
+<div class="screen" id="screen-notifications">
+  <div class="top-bar">
+    <button class="back-btn" onclick="goTo('screen-dashboard')"><i class="fas fa-arrow-left"></i></button>
+    <span data-key="notifications">Notifications</span>
+    <span class="notif-pill">4</span>
+  </div>
+  <div class="screen-content pb90">
+    <div class="notif-tabs"><button class="ntab active" onclick="tabActive(this)" data-key="all">All</button><button class="ntab" onclick="tabActive(this)" data-key="unread">Unread</button></div>
+    <div class="notif-item unread"><div class="ni-icon purple"><i class="fas fa-lightbulb"></i></div><div><h4 data-key="daily_tip">Daily Wellness Tip</h4><p data-key="tip_msg">Try 5-minute breathing exercises today</p><span class="ni-time">2 min ago</span></div></div>
+    <div class="notif-item unread"><div class="ni-icon green"><i class="fas fa-bell"></i></div><div><h4 data-key="assess_reminder">Assessment Reminder</h4><p data-key="assess_reminder_msg">Time for your weekly stress check-in</p><span class="ni-time">1 hr ago</span></div></div>
+    <div class="notif-item unread"><div class="ni-icon amber"><i class="fas fa-comment"></i></div><div><h4 data-key="motivation">Motivational Message</h4><p data-key="motivation_msg">You're doing great! Keep up the good work 🌟</p><span class="ni-time">3 hr ago</span></div></div>
+    <div class="notif-item"><div class="ni-icon rose"><i class="fas fa-star"></i></div><div><h4 data-key="new_activity">New Activity Available</h4><p data-key="activity_msg">Guided meditation session added</p><span class="ni-time" data-key="yesterday">Yesterday</span></div></div>
+  </div>
+  <div class="bottom-nav">
+    <button onclick="goTo('screen-dashboard')"><i class="fas fa-home"></i><span data-key="nav_home">Home</span></button>
+    <button onclick="goTo('screen-assessment')"><i class="fas fa-clipboard-check"></i><span data-key="nav_assess">Assess</span></button>
+    <button onclick="goTo('screen-analysis')"><i class="fas fa-brain"></i><span data-key="nav_analysis">Analysis</span></button>
+    <button onclick="goTo('screen-progress')"><i class="fas fa-chart-bar"></i><span data-key="nav_progress">Progress</span></button>
+    <button onclick="goTo('screen-profile')"><i class="fas fa-user"></i><span data-key="nav_profile">Profile</span></button>
+  </div>
+</div>
+
+<!-- ===== SCREEN 10: PROFILE ===== -->
+<div class="screen" id="screen-profile">
+  <div class="profile-top">
+    <div class="profile-cover"></div>
+    <div class="profile-body">
+      <div class="p-avatar">A</div>
+      <h3 id="prof-name">Aisha Khan</h3>
+      <p id="prof-college">MNC University</p>
+      <div class="p-badges"><span class="pbadge">🎓 Student</span><span class="pbadge">💚 Wellness</span></div>
+    </div>
+  </div>
+  <div class="screen-content pt0 pb90">
+    <div class="pmenu"><div class="pmi" onclick="goTo('screen-assessment')"><div class="pmi-icon purple"><i class="fas fa-clipboard-list"></i></div><span data-key="my_reports">My Reports</span><i class="fas fa-chevron-right arr"></i></div>
+    <div class="pmi" onclick="goTo('screen-analysis')"><div class="pmi-icon blue"><i class="fas fa-brain"></i></div><span data-key="deep_analysis_title">Deep Analysis</span><i class="fas fa-chevron-right arr"></i></div>
+    <div class="pmi" onclick="goTo('screen-progress')"><div class="pmi-icon green"><i class="fas fa-chart-line"></i></div><span data-key="progress_history">Progress History</span><i class="fas fa-chevron-right arr"></i></div>
+    <div class="pmi" onclick="goTo('screen-counseling')"><div class="pmi-icon amber"><i class="fas fa-user-md"></i></div><span data-key="my_appointments">My Appointments</span><i class="fas fa-chevron-right arr"></i></div>
+    <div class="pmi" onclick="showModal('⚙️ Settings coming soon!')"><div class="pmi-icon slate"><i class="fas fa-cog"></i></div><span data-key="settings">Settings</span><i class="fas fa-chevron-right arr"></i></div>
+    <div class="pmi logout" onclick="goTo('screen-welcome')"><div class="pmi-icon red"><i class="fas fa-sign-out-alt"></i></div><span data-key="logout">Logout</span><i class="fas fa-chevron-right arr"></i></div></div>
+  </div>
+  <div class="bottom-nav">
+    <button onclick="goTo('screen-dashboard')"><i class="fas fa-home"></i><span data-key="nav_home">Home</span></button>
+    <button onclick="goTo('screen-assessment')"><i class="fas fa-clipboard-check"></i><span data-key="nav_assess">Assess</span></button>
+    <button onclick="goTo('screen-analysis')"><i class="fas fa-brain"></i><span data-key="nav_analysis">Analysis</span></button>
+    <button onclick="goTo('screen-progress')"><i class="fas fa-chart-bar"></i><span data-key="nav_progress">Progress</span></button>
+    <button class="nav-active"><i class="fas fa-user"></i><span data-key="nav_profile">Profile</span></button>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal" onclick="closeModal()">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <div class="modal-icon">✅</div>
+    <p id="modal-msg"></p>
+    <button class="btn-primary" onclick="closeModal()" data-key="ok">OK</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
